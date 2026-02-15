@@ -12,6 +12,7 @@ logger = get_logger(__name__)
 
 class WgGesuchtExtractor(DataExtractor[dict, Listing]):
     EXTERNAL_ID_PATTERN = re.compile(r"\.(\d+)\.html")
+    TOTAL_COUNT_PATTERN = re.compile(r":\s*(\d+)\s+Angebote")
 
     def extract(self, raw_data: dict) -> list[Listing]:
         results = []
@@ -69,5 +70,17 @@ class WgGesuchtExtractor(DataExtractor[dict, Listing]):
             except Exception as e:
                 logger.warning(f"[WG-GESUCHT] JSON-LD parse failed: {e}")
 
-    def get_total_count(self, raw_data: dict) -> int:
-        return int(raw_data.get("mainEntity", {}).get("numberOfItems", 0))
+    def get_total_count(self, raw_data: BeautifulSoup) -> int | None:
+        total_count_title = raw_data.select_one("h1.list-view-title")
+
+        if not total_count_title:
+            return None
+
+        text = total_count_title.get_text(strip=True)
+
+        match = re.search(self.TOTAL_COUNT_PATTERN, text)
+        if not match:
+            return None
+
+        return int(match.group(1))
+
