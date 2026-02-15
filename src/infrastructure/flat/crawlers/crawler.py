@@ -34,8 +34,8 @@ class Crawler(ABC, Generic[T, Q, R]):
     }
 
     def __init__(self,
-                 translator: QueryTranslator = QueryTranslator(),
-                 extractor: DataExtractor = DataExtractor(),
+                 translator: QueryTranslator,
+                 extractor: DataExtractor,
                  client: AsyncClient = None):
 
         self.client = client
