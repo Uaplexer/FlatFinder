@@ -1,4 +1,5 @@
-from math import ceilfrom typing import Generic, TypeVar, Sequence
+from math import ceil
+from typing import Generic, TypeVar, Sequence
 
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
