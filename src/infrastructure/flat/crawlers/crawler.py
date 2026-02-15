@@ -4,8 +4,8 @@ from urllib.parse import urlencode
 
 from httpx import AsyncClient
 
-from src.infrastructure.flat.crawlers.extractor import R
-from src.infrastructure.flat.crawlers.translator import Q
+from src.infrastructure.flat.crawlers.extractor import R, DataExtractor
+from src.infrastructure.flat.crawlers.translator import Q, QueryTranslator
 from src.core.log import get_logger
 
 logger = get_logger(__name__)
@@ -33,7 +33,11 @@ class Crawler(ABC, Generic[T, Q, R]):
         'Accept-Language': 'en-US,en;q=0.9',
     }
 
-    def __init__(self, translator, extractor, client: AsyncClient = None):
+    def __init__(self,
+                 translator: QueryTranslator = QueryTranslator(),
+                 extractor: DataExtractor = DataExtractor(),
+                 client: AsyncClient = None):
+
         self.client = client
         self.translator = translator
         self.extractor = extractor
