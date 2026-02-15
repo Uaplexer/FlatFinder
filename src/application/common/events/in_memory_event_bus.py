@@ -19,7 +19,7 @@ from src.application.request.state import RequestStateManager, RequestStateMan
 from src.application.request_source.state import RequestSourceStateManager, RequestSourceStateMan
 from src.application.unit_of_work.uow import UnitOfWork, UOW
 
-from src.application.common.events.interfaces import EventHandler
+from src.application.common.events.event_handler import EventHandler
 from src.domain.common.event import DomainEvent
 from src.domain.common.event_bus import DomainEventBus
 

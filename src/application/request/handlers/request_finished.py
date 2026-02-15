@@ -1,5 +1,5 @@
 from src.application.unit_of_work.uow import UnitOfWork
-from src.application.common.events.interfaces import EventHandler
+from src.application.common.events.event_handler import EventHandler
 from src.domain.request.events import RequestFinishedEvent
 from src.application.request.state import RequestStateManager, RequestStatePublisher
 

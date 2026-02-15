@@ -1,7 +1,7 @@
 from arq import ArqRedis
 
 from src.application.listing.formatter import ListingFormatter
-from src.application.common.events.interfaces import EventHandler
+from src.application.common.events.event_handler import EventHandler
 from src.domain.listing.events import NewListingsFoundEvent
 
 

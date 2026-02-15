@@ -1,4 +1,4 @@
-from src.application.common.events.interfaces import EventHandler
+from src.application.common.events.event_handler import EventHandler
 from src.application.request_source.state import RequestSourceStateManager
 from src.domain.request.events import RequestSourceStartedEvent
 

@@ -1,6 +1,6 @@
 from src.core.log import get_logger
 from src.application.request_source.state import RequestSourceStateManager
-from src.application.common.events.interfaces import EventHandler
+from src.application.common.events.event_handler import EventHandler
 from src.domain.request.events import RequestSourceFailedEvent
 
 logger = get_logger(__name__)
