@@ -89,9 +89,26 @@ class ImmobilienscoutListingQuery(BaseModel):
     )
     sorting: ImmobilienscoutListingSortType = Field(
         description="Sorting type identifier",
-        default=ImmobilienscoutListingSortType.Newest.value
+        default=ImmobilienscoutListingSortType.Newest.value,
+        validate_default=True
     )
 
+    @field_validator(
+        "sorting",
+        mode="after"
+    )
+    @classmethod
+    def map_sorting_type(cls, sorting_type: str) -> str:
+        """Maps sorting type ID to API parameter"""
+        try:
+            return cls.SORTING_MAP[sorting_type]
+        except KeyError as e:
+            return "-firstactivation"
+
+    @field_serializer(
+        "haspromotion",
+        "newbuilding"
+    )
     @classmethod
     def serialize_booleans(cls, value: bool) -> str:
         """Converts Python-type booleans to JSON equivalents"""
