@@ -12,11 +12,8 @@ class ListingFormatter:
     @staticmethod
     def format(listing: Listing) -> str:
         price = ListingFormatter._format_price(listing.price)
-        cold = ListingFormatter._format_price(listing.rent_cold)
-        warm = ListingFormatter._format_price(listing.rent_warm)
-        costs = ListingFormatter._format_price(listing.additional_costs)
 
-        rooms = f"{listing.rooms}" if listing.rooms else "N/A"
+        rooms = f"{int(listing.rooms)}" if listing.rooms else "N/A"
         space = f"{listing.living_space_m2:.0f} m²" if listing.living_space_m2 else "N/A"
 
         available = (
@@ -32,9 +29,6 @@ class ListingFormatter:
             f"📐 Size: {space}\n\n"
 
             f"💰 Price: {price}\n"
-            f"   ├ Cold rent: {cold}\n"
-            f"   ├ Warm rent: {warm}\n"
-            f"   └ Additional costs: {costs}\n\n"
 
             f"📅 Available from: {available}\n\n"
 
