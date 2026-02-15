@@ -46,7 +46,7 @@ async def rate_limit(redis, chat_id: int):
 
         now = time.time()
 
-        if not last or now - float(last) >= 1:
+        if not last or now - float(last) >= 1.1:
             await redis.set(key, now)
             return
 
