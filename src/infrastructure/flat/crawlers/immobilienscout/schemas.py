@@ -1,7 +1,7 @@
 from enum import Enum
 from typing import ClassVar, Literal
 
-from pydantic import Field, BaseModel, ConfigDict
+from pydantic import Field, BaseModel, ConfigDict, field_validator, field_serializer
 
 from src.application.listing.enums import ListingPriceType
 
@@ -89,16 +89,8 @@ class ImmobilienscoutListingQuery(BaseModel):
     )
     sorting: ImmobilienscoutListingSortType = Field(
         description="Sorting type identifier",
-        validate_default=True
+        default=ImmobilienscoutListingSortType.Newest.value
     )
-
-    @classmethod
-    def map_sorting_type(cls, sorting_type: str) -> str:
-        """Maps sorting type ID to API parameter"""
-        try:
-            return cls.SORTING_MAP[sorting_type]
-        except KeyError as e:
-            return "-firstactivation"
 
     @classmethod
     def serialize_booleans(cls, value: bool) -> str:
