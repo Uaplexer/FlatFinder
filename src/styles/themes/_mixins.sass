@@ -1,0 +1,7 @@
+=theme-vars($map)
+  @each $key, $val in $map
+    --#{$key}: #{$val}
+
+    @for $i from 4 through 9
+      $opacity: $i / 10
+      --#{$key}-#{$i}: #{rgba($val, $opacity)}

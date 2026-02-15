@@ -1,0 +1,134 @@
+<div class="listing-request-form__wrapper">
+  <div class="listing-request-form__field">
+    <label for="interval-minutes">Check interval minutes</label>
+    <input
+      id="interval-minutes"
+      type="number"
+      app-input
+      [field]="listingForm.check_interval_minutes"
+    />
+  </div>
+  <div class="listing-request-form__field">
+    <label for="sort-by" style="display: block">Sort by</label>
+    <app-select
+      id="sort-by"
+      [field]="listingForm.sort_by"
+      [options]="[
+        { label: 'Date created', value: 'date_created' },
+        { label: 'Price', value: 'price' },
+      ]"
+    />
+  </div>
+
+  <div class="listing-request-form__row">
+    <div class="listing-request-form__field">
+      <label>Estate</label>
+
+      <div class="listing-request-form__checkboxes">
+        <label for="estate-house">House</label>
+        <input
+          size="xs"
+          id="estate-house"
+          type="checkbox"
+          [field]="listingForm.estate_types.house"
+        />
+
+        <label for="estate-apartment">Apartment</label>
+        <input
+          size="xs"
+          id="estate-apartment"
+          type="checkbox"
+          [field]="listingForm.estate_types.apartment"
+        />
+      </div>
+
+      @if (listingForm.estate_types().touched() && listingForm.estate_types().invalid()) {
+        @for (error of listingForm.estate_types().errors(); track $index) {
+          <p class="listing-request-form__error">{{ error.message }}</p>
+        }
+      }
+    </div>
+
+    <div class="listing-request-form__field">
+      <label>Distribution</label>
+
+      <div class="listing-request-form__checkboxes">
+        <label for="distribution-rent">Rent</label>
+        <input
+          size="xs"
+          id="distribution-rent"
+          type="checkbox"
+          [field]="listingForm.distribution_types.rent"
+        />
+
+        <label for="distribution-buy">Buy</label>
+        <input
+          size="xs"
+          id="distribution-buy"
+          type="checkbox"
+          [field]="listingForm.distribution_types.buy"
+        />
+      </div>
+
+      @if (
+        listingForm.distribution_types().touched() && listingForm.distribution_types().invalid()
+      ) {
+        @for (error of listingForm.distribution_types().errors(); track $index) {
+          <p class="listing-request-form__error">{{ error.message }}</p>
+        }
+      }
+    </div>
+  </div>
+
+  <div class="listing-request-form__row">
+    <div class="listing-request-form__field">
+      <label for="country-code">Country code</label>
+      <input app-input id="country-code" [field]="listingForm.country_code" />
+    </div>
+
+    <div class="listing-request-form__field">
+      <label for="state">State</label>
+      <input app-input id="state" [field]="listingForm.state" />
+    </div>
+
+    <div class="listing-request-form__field">
+      <label for="city">City</label>
+      <input app-input id="city" [field]="listingForm.city" />
+    </div>
+  </div>
+
+  <div class="listing-request-form__row">
+    <div class="listing-request-form__field">
+      <label for="price-min">Price min</label>
+      <input app-input id="price-min" type="number" [field]="listingForm.price_min" />
+    </div>
+
+    <div class="listing-request-form__field">
+      <label for="price-max">Price max</label>
+      <input app-input id="price-max" type="number" [field]="listingForm.price_max" />
+    </div>
+  </div>
+
+  <div class="listing-request-form__row">
+    <div class="listing-request-form__field">
+      <label for="living-space-min">Living space min</label>
+      <input app-input id="living-space-min" type="number" [field]="listingForm.living_space_min" />
+    </div>
+
+    <div class="listing-request-form__field">
+      <label for="living-space-max">Living space max</label>
+      <input app-input id="living-space-max" type="number" [field]="listingForm.living_space_max" />
+    </div>
+  </div>
+
+  <button
+    app-button
+    type="submit"
+    variant="primary"
+    size="sm"
+    align="center"
+    class="listing-request-form__submit"
+  >
+    Make a request
+  </button>
+</div>

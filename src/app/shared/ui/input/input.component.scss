@@ -1,0 +1,45 @@
+@use 'variables' as *;
+
+.app-input {
+  display: inline-block;
+  width: 100%;
+  min-width: 0;
+  color: var(--text-primary);
+  padding: $spacing-sm $spacing-sm;
+  border: 1px solid var(--border-primary);
+  border-radius: $radius-sm;
+  background-color: var(--bg-secondary);
+  outline: none;
+  transition: border-color $transition-base;
+
+  &:hover {
+    border-color: var(--secondary);
+  }
+
+  &::placeholder {
+    color: var(--text-secondary);
+    font-size: $font-size-base;
+  }
+
+  &:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 1px 3px var(--secondary-5);
+  }
+
+  &.size {
+    &-sm {
+      height: 24px;
+      font-size: $font-size-sm;
+    }
+
+    &-base {
+      height: 32px;
+      font-size: $font-size-base;
+    }
+
+    &-lg {
+      height: 40px;
+      font-size: $font-size-base;
+    }
+  }
+}

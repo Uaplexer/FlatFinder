@@ -1,0 +1,47 @@
+<div class="header__container container">
+  <!-- Left: Logo + Main Navigation -->
+  <div class="header__left">
+    <a href="/" class="header__logo">
+      <ng-icon name="lucideHouse" />
+      <span class="header__logo-text">FlatFinder </span>
+    </a>
+
+    <nav class="header__nav">
+      @for (link of headerLinks; track link.name) {
+        <a
+          [routerLink]="link.href"
+          routerLinkActive="header__nav-link--active"
+          class="header__nav-link"
+        >
+          <ng-icon [name]="link.icon" />
+          <span>{{ link.name }}</span>
+        </a>
+      }
+    </nav>
+  </div>
+
+  <!-- Center: Search -->
+  <div class="header__center">
+    <input app-input type="text" placeholder="Search by city, address, price..." />
+  </div>
+
+  <!-- Right: Actions -->
+  <div class="header__right">
+    <button class="header__btn header__btn--icon" title="Filters">
+      <ng-icon class="header__bell-icon" name="lucideFunnel" />
+    </button>
+    <button class="header__btn header__btn--icon" title="Notifications">
+      <ng-icon class="header__bell-icon" name="lucideBell" />
+      <span class="header__badge">3</span>
+    </button>
+  </div>
+</div>
+
+<!-- Mobile Menu (hidden by default) -->
+<div class="mobile-menu">
+  <nav class="mobile-menu__nav">
+    @for (link of headerLinks; track link.name) {
+      <a [href]="'/' + link.href" class="mobile-menu__link">{{ link.name }}</a>
+    }
+  </nav>
+</div>

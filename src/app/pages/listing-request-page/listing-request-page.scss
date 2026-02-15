@@ -1,0 +1,25 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+}
+
+.listing-request {
+  &__actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__requests {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__empty {
+    margin-top: $spacing-md;
+    text-align: center;
+  }
+}

@@ -1,0 +1,21 @@
+@use 'grid/variables/breakpoints/main' as *
+@use 'grid/variables/breakpoints/container' as *
+@use 'grid/variables/breakpoints/offsets' as *
+@use 'grid/mixins/breakpoints' as *
+
+=container()
+	width: 100%
+	margin: 0 auto
+	max-width: $container_df
+	+xl()
+		max-width: $container_xl
+	+lg()
+		max-width: $container_lg
+	+md()
+		max-width: $container_md
+	+sm()
+		max-width: $container_sm
+	+xs()
+		max-width: $container_xs
+		padding-left: ($offset_xs * 2)
+		padding-right: ($offset_xs * 2)

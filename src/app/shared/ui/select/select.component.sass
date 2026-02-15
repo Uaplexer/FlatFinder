@@ -1,0 +1,98 @@
+@use 'grid/mixins' as *
+@use 'variables' as *
+
+:host
+    display: block
+    position: relative
+
+.app-select
+    position: relative
+    display: flex
+    align-items: center
+    justify-content: space-between
+    padding: 0 $spacing-sm
+    background: var(--bg-card)
+    border: 1px solid var(--border-primary)
+    border-radius: $radius-md
+    cursor: pointer
+    transition: border-color $transition-fast
+    font-size: $font-size-base
+    color: var(--text-primary)
+    user-select: none
+
+    &::after
+        content: '▼'
+        color: var(--text-muted)
+        font-size: 10px
+        transition: transform $transition-fast
+        margin-left: $spacing-sm
+
+    &:hover
+        border-color: var(--secondary)
+
+    &:focus
+        outline: none
+        border-color: var(--secondary)
+
+    &.open
+        border-color: var(--secondary)
+
+        &::after
+            transform: rotate(180deg)
+
+    &.disabled
+        opacity: 0.6
+        cursor: not-allowed
+        pointer-events: none
+
+.placeholder
+    color: var(--text-muted)
+    font-style: italic
+
+.dropdown
+    position: absolute
+    top: calc(100% + 2px)
+    left: 0
+    background: var(--bg-secondary)
+    border: 1px solid var(--border-primary)
+    border-radius: $radius-md
+    list-style: none
+    margin: 0
+    padding: $spacing-xs 0
+    z-index: 1000
+    max-height: 200px
+    overflow-y: auto
+
+    width: 100%
+    min-width: max-content
+
+.dropdown-item
+    padding: $spacing-xs $spacing-md
+    cursor: pointer
+    transition: background-color $transition-fast
+    color: var(--text-primary)
+
+    &:hover
+        background: var(--bg-tertiary)
+
+    &.disabled
+        opacity: 0.5
+        cursor: not-allowed
+        pointer-events: none
+
+.size
+    &-sm
+        height: 24px
+        font-size: $font-size-sm
+    &-base
+        height: 32px
+        font-size: $font-size-sm
+    &-lg
+        height: 40px
+        font-size: $font-size-base
+
+.no-options
+    padding: $spacing-xs $spacing-md
+    color: var(--text-muted)
+    font-style: italic
+    text-align: center
