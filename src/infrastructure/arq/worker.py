@@ -1,6 +1,6 @@
 from arq.connections import RedisSettings
 
-from src.infrastructure.notifiers.telegram.notifier import send_telegram_batch
+from src.infrastructure.notifiers.telegram.tasks import send_telegram_batch
 from src.core.config import settings
 from src.application.request.tasks import (
     run_source_crawler_task,
