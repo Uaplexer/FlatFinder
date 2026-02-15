@@ -1,10 +1,7 @@
 import { ActivatedRouteSnapshot, Routes } from '@angular/router';
-import { ListingsPage } from '@pages/listings-page/listings-page';
 import { ListingHttpClient } from '@features/listing/api/listing-http-client';
 import { inject } from '@angular/core';
-import { ListingAdminPage } from '@pages/listing-admin-page/listing-admin-page';
 import { RequestHttpClient } from '@features/request/api/request-http-client';
-import { ListingsFavoritePage } from '@pages/listings-favorite-page/listings-favorite-page';
 
 const listings = (route: ActivatedRouteSnapshot) => {
   const page = route.queryParams['page'] || 1;
