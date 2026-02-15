@@ -1,3 +1,4 @@
+from math import inf
 from abc import ABC, abstractmethod
 from typing import TypeVar, Generic, Any
 from urllib.parse import urlencode
@@ -42,6 +43,11 @@ class Crawler(ABC, Generic[T, Q, R]):
         self.translator = translator
         self.extractor = extractor
 
+    @abstractmethod
+    async def _fetch_page(self, url: str, page: int, client: AsyncClient) -> T:
+        """Subclass implements specific GET/POST and returns raw data (Soup or Dict)"""
+        ...
+
     def construct_fetch_url(self, translated_query: Any, additional_path: str = "") -> str:
         query_dict = translated_query.model_dump(exclude_none=True)
         for k, v in query_dict.items():
@@ -61,12 +67,16 @@ class Crawler(ABC, Generic[T, Q, R]):
             api_url = self.construct_fetch_url(translated_query)
 
             all_results = []
-            page = self.get_start_page()
 
-            while len(all_results) < self.RESULT_LIMIT:
-                raw_page = await self._fetch_page(api_url, page, client)
+            current_page_number = self.get_start_page()
+            total_available_listings = inf
+            while len(all_results) < min(total_available_listings, self.RESULT_LIMIT):
+                raw_page = await self._fetch_page(api_url, current_page_number, client)
                 if not raw_page:
                     break
+
+                if current_page_number == self.get_start_page():
+                    total_available_listings = self.extractor.get_total_count(raw_page)
 
                 processed = self.extractor.post_fetch_hook(raw_page)
                 new_items = self.extractor.extract(processed)
@@ -75,11 +85,6 @@ class Crawler(ABC, Generic[T, Q, R]):
                     break
 
                 all_results.extend(new_items)
-                page += 1
+                current_page_number += 1
 
             return all_results
-
-    @abstractmethod
-    async def _fetch_page(self, url: str, page: int, client: AsyncClient) -> T:
-        """Subclass implements specific GET/POST and returns raw data (Soup or Dict)"""
-        ...
