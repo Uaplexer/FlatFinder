@@ -12,7 +12,7 @@ from src.infrastructure.db.orm import *  # noqa
 
 
 @asynccontextmanager
-async def lifespan(app):
+async def lifespan(_app):
     sys.stdout.reconfigure(encoding="utf-8")
     yield
 
