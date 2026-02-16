@@ -11,8 +11,19 @@ from src.infrastructure.db.orm import Favorite
 class FavoriteRepository(BaseRepository):
     model = Favorite
 
+    async def get_by_listing_id(self, listing_id: int) -> Favorite | None:
+        return await self.db.scalar(
+            self._select().where(Favorite.listing_id == listing_id)
+        )
+
     async def get_all(self):
         return (await self.db.execute(self._select())).scalars().all()
+
+    def add(self, favorite: Favorite):
+        self.db.add(favorite)
+
+    async def delete(self, favorite: Favorite):
+        await self.db.delete(favorite)
 
 
 def get_favorite_repository(session: DbSession):
