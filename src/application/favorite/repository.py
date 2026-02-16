@@ -17,7 +17,7 @@ class FavoriteRepository(BaseRepository):
         )
 
     async def get_all(self):
-        return (await self.db.execute(self._select())).scalars().all()
+        return (await self.db.scalars(self._select())).all()
 
     def add(self, favorite: Favorite):
         self.db.add(favorite)
