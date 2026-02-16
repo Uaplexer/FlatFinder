@@ -21,6 +21,8 @@ class ListingRepository(BaseRepository):
         ListingOrderType.RoomCount: model.rooms,
         ListingOrderType.LivingSpace: model.living_space_m2
     }
+    async def get_by_id(self, _id: int):
+        return await self.db.get_one(self._select(), _id)
 
     async def get_paginated_ordered(self,
                                     page: int,
