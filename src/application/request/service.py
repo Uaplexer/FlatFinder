@@ -55,7 +55,6 @@ class RequestService:
             ]
 
             await self.uow.requests.create_sources(sources)
-            await self.uow.commit()
 
         await self.event_bus.publish(RequestCreatedEvent(request, sources))
 
@@ -86,8 +85,6 @@ class RequestService:
 
                 if new_listings_count > 0:
                     await self.event_bus.publish(NewListingsFoundEvent(new_listings))
-
-                await self.uow.commit()
 
             except Exception as error:
                 await self.event_bus.publish(RequestSourceFailedEvent(source.id, source.crawler_name, str(error)))

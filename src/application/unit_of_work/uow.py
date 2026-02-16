@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.infrastructure.db.di import DbSession
 from src.application.listing.repository import ListingRepository
 from src.application.request.repository import RequestRepository
+from src.application.favorite.repository import FavoriteRepository
 
 
 class UnitOfWork:
@@ -13,14 +14,14 @@ class UnitOfWork:
         self._repos = {}
 
     async def __aenter__(self):
+        await self.session.begin()
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb):
         if exc_type:
             await self.session.rollback()
-
-    async def commit(self):
-        await self.session.commit()
+        else:
+            await self.session.commit()
 
     @property
     def requests(self) -> RequestRepository:
@@ -33,6 +34,12 @@ class UnitOfWork:
         if "listings" not in self._repos:
             self._repos["listings"] = ListingRepository(self.session)
         return self._repos["listings"]
+
+    @property
+    def favorites(self) -> FavoriteRepository:
+        if "favorites" not in self._repos:
+            self._repos['favorites'] = FavoriteRepository(self.session)
+        return self._repos['favorites']
 
 
 def get_uow(session: DbSession):

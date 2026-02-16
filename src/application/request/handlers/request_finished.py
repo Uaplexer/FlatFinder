@@ -24,5 +24,3 @@ class RequestCycleFinishedHandler(EventHandler[RequestFinishedEvent]):
             request.found_new = request_state.get("found_new")
             request.sources_finished = request_state.get("sources_finished")
             request.sources_total = request_state.get("sources_total")
-
-            await self.uow.commit()
