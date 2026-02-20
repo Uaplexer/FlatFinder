@@ -21,3 +21,4 @@ class WorkerSettings:
     ]
 
     max_jobs = 1000
+    expires_extra_ms = 315360000000
