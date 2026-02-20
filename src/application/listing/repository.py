@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Sequence
 
 from fastapi import Depends
 from sqlalchemy import select, tuple_, desc, asc, text
@@ -12,7 +12,7 @@ from src.base_repository import BaseRepository
 from src.infrastructure.db.orm import Listing
 
 
-class ListingRepository(BaseRepository):
+class ListingRepository(BaseRepository[Listing]):
     model = Listing
 
     ORDER_MAPPING = {
@@ -21,14 +21,16 @@ class ListingRepository(BaseRepository):
         ListingOrderType.RoomCount: model.rooms,
         ListingOrderType.LivingSpace: model.living_space_m2
     }
+
     async def get_by_id(self, _id: int):
         return await self.db.get_one(self._select(), _id)
 
     async def get_paginated_ordered(self,
-                                    page: int,
-                                    per_page: int,
+                                    page: int | None,
+                                    per_page: int | None,
                                     order_by: ListingOrderType,
-                                    order_direction: OrderDirection) -> PaginationBase[Listing]:
+                                    order_direction: OrderDirection
+                                    ) -> PaginationBase[Listing]:
 
         query = self._select().options(joinedload(self.model.images), joinedload(self.model.location))
 
@@ -41,7 +43,7 @@ class ListingRepository(BaseRepository):
                                                    page,
                                                    per_page)
 
-    async def create_multiple(self, models: list[Listing]) -> list[Listing]:
+    async def create_multiple(self, models: Sequence[Listing]) -> list[Listing]:
         unique = {}
         for m in models:
             key = (m.external_id, m.portal)

@@ -21,7 +21,7 @@ class Wggesucht(Crawler[BeautifulSoup, WgGesuchtListingQuery, Listing]):
     def __init__(self):
         super().__init__(translator=WgGesuchtTranslator(), extractor=WgGesuchtExtractor())
 
-    async def _fetch_page(self, url: str, page: int, client: AsyncClient) -> BeautifulSoup:
+    async def _fetch_page(self, url: str, page: int, client: AsyncClient):
         paged_url = self.PAGE_PATTERN.sub(f".1.{page}.html", url)
 
         if f".1.{page}.html" not in paged_url:
@@ -41,7 +41,7 @@ class Wggesucht(Crawler[BeautifulSoup, WgGesuchtListingQuery, Listing]):
         response.raise_for_status()
         return BeautifulSoup(response.content, "lxml")
 
-    def construct_fetch_url(self, translated_query: WgGesuchtListingQuery, additional_path: str = "") -> str:
+    def construct_fetch_url(self, translated_query: WgGesuchtListingQuery, additional_path: str = ""):
         category_map = {
             "1": ("1-zimmer-wohnungen", "1"),
             "2": ("wohnungen", "2"),
@@ -65,5 +65,5 @@ class Wggesucht(Crawler[BeautifulSoup, WgGesuchtListingQuery, Listing]):
 
         return super().construct_fetch_url(translated_query, seo_path)
 
-    def get_start_page(self) -> int:
+    def get_start_page(self):
         return 0

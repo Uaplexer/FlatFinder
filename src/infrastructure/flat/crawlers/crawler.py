@@ -1,20 +1,18 @@
+from enum import Enum
 from math import inf
 from abc import ABC, abstractmethod
-from typing import TypeVar, Generic, Any
+from typing import Any, Sequence
 from urllib.parse import urlencode
 
 from httpx import AsyncClient
 
-from src.infrastructure.flat.crawlers.extractor import R, DataExtractor
-from src.infrastructure.flat.crawlers.translator import Q, QueryTranslator
+from src.infrastructure.flat.crawlers.extractor import DataExtractor
+from src.infrastructure.flat.crawlers.translator import QueryTranslator
 from src.core.log import get_logger
 
 logger = get_logger(__name__)
 
-T = TypeVar("T")
-
-
-class Crawler(ABC, Generic[T, Q, R]):
+class Crawler[RawPage, QueryModel, ResultItem](ABC):
     NAME: str
     FETCH_URL: str
     RESULT_LIMIT: int = 100
@@ -37,14 +35,14 @@ class Crawler(ABC, Generic[T, Q, R]):
     def __init__(self,
                  translator: QueryTranslator,
                  extractor: DataExtractor,
-                 client: AsyncClient = None):
+                 client: AsyncClient | None = None):
 
         self.client = client
         self.translator = translator
         self.extractor = extractor
 
     @abstractmethod
-    async def _fetch_page(self, url: str, page: int, client: AsyncClient) -> T:
+    async def _fetch_page(self, url: str, page: int, client: AsyncClient) -> RawPage:
         """Subclass implements specific GET/POST and returns raw data (Soup or Dict)"""
         ...
 
@@ -59,14 +57,14 @@ class Crawler(ABC, Generic[T, Q, R]):
     def get_start_page(self) -> int:
         return 1
 
-    async def get_results(self, query: dict) -> list[R]:
+    async def get_results(self, query: dict) -> Sequence[ResultItem]:
         async with (self.client or AsyncClient()) as client:
             query = await self.translator.pre_process_query(query, client)
 
             translated_query = self.translator.translate(query)
             api_url = self.construct_fetch_url(translated_query)
 
-            all_results = []
+            all_results: list[ResultItem] = []
 
             current_page_number = self.get_start_page()
             total_available_listings = inf

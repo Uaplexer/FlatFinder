@@ -6,7 +6,7 @@ from src.infrastructure.db.orm import Listing, Location, Image
 from src.infrastructure.flat.crawlers.extractor import DataExtractor
 
 
-class ImmoweltExtractor(DataExtractor[dict, Listing]):
+class ImmoweltExtractor(DataExtractor[dict, dict, Listing]):
     RESULT_LIMIT = 50
 
     NUMBER_RE = compile(r"(\d+)")
@@ -15,9 +15,9 @@ class ImmoweltExtractor(DataExtractor[dict, Listing]):
     AREA_RE = compile(r"(\d+(?:,\d+)?)\s*m²")
     FLOOR_RE = compile(r"(?:(\d+)\.\s*Geschoss|Geschoss\s*(\d+)|\bEG\b)")
 
-    def extract(self, raw_data):
+    def extract(self, data):
         entries = []
-        advertisements = raw_data.select("div.css-79elbk")
+        advertisements = data.select("div.css-79elbk")
 
         for adv in advertisements:
             title_el = adv.select_one("a.css-w5uu0r")
@@ -59,8 +59,8 @@ class ImmoweltExtractor(DataExtractor[dict, Listing]):
 
         return entries
 
-    def get_total_count(self, raw_data: BeautifulSoup) -> int:
-        element = raw_data.select_one('h1.css-11qje6p')
+    def get_total_count(self, data: BeautifulSoup) -> int:
+        element = data.select_one('h1.css-11qje6p')
         if not element:
             return self.RESULT_LIMIT
 

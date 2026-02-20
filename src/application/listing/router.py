@@ -12,15 +12,16 @@ router = APIRouter()
 async def get_listings_paginated(listing_repository: ListingRepo,
                                  pagination: Pagination,
                                  order: GetListingOrderQueryRequest):
-    return await listing_repository.get_paginated_ordered(pagination.page,
-                                                          pagination.per_page,
-                                                          order.sort_by,
-                                                          order.order_direction)
+    return await listing_repository.get_paginated_ordered(
+        pagination.page,
+        pagination.per_page,
+        order.sort_by,
+        order.order_direction,)
+
 
 @router.post('/{listing_id}/favorite')
 async def toggle(listing_id: int, service: FavoriteServ):
     return await service.toggle(listing_id)
-
 
 
 @router.delete('')

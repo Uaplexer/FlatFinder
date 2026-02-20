@@ -11,7 +11,7 @@ from src.application.favorite.repository import FavoriteRepository
 class UnitOfWork:
     def __init__(self, session: AsyncSession):
         self.session = session
-        self._repos = {}
+        self._repos: dict = {}
 
     async def __aenter__(self):
         await self.session.begin()

@@ -9,7 +9,7 @@ from src.base_repository import BaseRepository
 from src.infrastructure.db.orm import RequestSource, Request
 
 
-class RequestRepository(BaseRepository):
+class RequestRepository(BaseRepository[Request]):
     model = Request
 
     async def get_by_id(self, _id: int) -> Request | None:
@@ -26,7 +26,7 @@ class RequestRepository(BaseRepository):
     async def get_source_by_id(self, _id: int) -> RequestSource | None:
         return await self.db.get(RequestSource, _id)
 
-    async def get_source_with_request(self, request_source_id: int) -> RequestSource:
+    async def get_source_with_request(self, request_source_id: int) -> RequestSource | None:
         return await self.db.scalar(
             select(RequestSource)
             .options(joinedload(RequestSource.request))

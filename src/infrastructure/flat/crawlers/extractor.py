@@ -1,19 +1,15 @@
-from abc import ABC, abstractmethod
-from typing import Generic, TypeVar, Any
+from abc import abstractmethod, ABC
+from typing import Sequence
 
-T = TypeVar("T")
-R = TypeVar("R")
+class DataExtractor[RawData, ProcessedData, Item](ABC):
 
-
-class DataExtractor(ABC, Generic[T, R]):
-
-    def post_fetch_hook(self, raw_data: T) -> Any:
+    def post_fetch_hook(self, raw_data: RawData) -> ProcessedData:
         return raw_data
 
     @abstractmethod
-    def extract(self, raw_data: T) -> list[R]:
+    def extract(self, data: ProcessedData) -> Sequence[Item]:
         ...
 
     @abstractmethod
-    def get_total_count(self, raw_data: T) -> int:
+    def get_total_count(self, data: ProcessedData) -> int:
         ...

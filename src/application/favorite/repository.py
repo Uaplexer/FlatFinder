@@ -8,7 +8,7 @@ from src.infrastructure.db.di import DbSession
 from src.infrastructure.db.orm import Favorite
 
 
-class FavoriteRepository(BaseRepository):
+class FavoriteRepository(BaseRepository[Favorite]):
     model = Favorite
 
     async def get_by_listing_id(self, listing_id: int) -> Favorite | None:

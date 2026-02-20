@@ -1,13 +1,8 @@
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar
-
-from src.domain.common.event import DomainEvent
-
-E = TypeVar("E", bound=DomainEvent)
 
 
-class EventHandler(ABC, Generic[E]):
+class EventHandler[Event](ABC):
 
     @abstractmethod
-    async def handle(self, event: E) -> None:
+    async def handle(self, event: Event) -> None:
         ...

@@ -27,7 +27,7 @@ class Immobilienscout(Crawler[dict, ImmobilienscoutListingQuery, Listing]):
         super().__init__(translator=ImmobilienscoutTranslator(), extractor=ImmobilienscoutExtractor())
 
     async def _fetch_page(self, url: str, page: int, client: AsyncClient) -> dict:
-        data = {
+        data: dict[str, list | dict] = {
             "supportedResultListType": [],
             "userData": {}
         }

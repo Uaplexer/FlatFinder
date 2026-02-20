@@ -2,18 +2,18 @@ from src.infrastructure.db.orm import Listing, Image, Location
 from src.infrastructure.flat.crawlers.extractor import DataExtractor
 
 
-class ImmobilienscoutExtractor(DataExtractor[dict, Listing]):
+class ImmobilienscoutExtractor(DataExtractor[dict, dict, Listing]):
     FALLBACK_IMAGE_URL = (
         "https://www.static-immobilienscout24.de/statpic/placeholder_house/"
         "496c95154de31a357afa978cdb7f15f0_placeholder_medium.png"
     )
 
-    def extract(self, raw_data):
+    def extract(self, data):
         listings = []
 
         results = filter(
             lambda entry: entry.get("type") == "EXPOSE_RESULT",
-            raw_data.get("resultListItems") or []
+            data.get("resultListItems") or []
         )
 
         for expose in results:
@@ -54,5 +54,5 @@ class ImmobilienscoutExtractor(DataExtractor[dict, Listing]):
 
         return listings
 
-    def get_total_count(self, raw_data: dict) -> int:
-        return raw_data.get("totalResults", 0)
+    def get_total_count(self, data: dict) -> int:
+        return data.get("totalResults", 0)
