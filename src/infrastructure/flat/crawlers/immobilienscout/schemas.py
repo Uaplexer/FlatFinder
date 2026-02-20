@@ -6,15 +6,6 @@ from pydantic import Field, BaseModel, ConfigDict, field_validator, field_serial
 from src.application.listing.enums import ListingPriceType
 
 
-class ImmobilienscoutListingSortType(str, Enum):
-    Newest = '-firstactivation'
-    PriceDescending = '-price'
-    PriceAscending = 'price'
-    RoomCountDescending = '-rooms'
-    RoomCountAscending = 'rooms'
-    LivingSpaceDescending = '-livingspace'
-    LivingSpaceAscending = 'livingspace'
-
 
 class ImmobilienscoutListingQuery(BaseModel):
     """Pydantic model to validate and transform an Immoscout search URL"""
@@ -87,29 +78,16 @@ class ImmobilienscoutListingQuery(BaseModel):
         description="Radius or region based search",
         serialization_alias="searchType"
     )
-    sorting: ImmobilienscoutListingSortType = Field(
-        description="Sorting type identifier",
-        default=ImmobilienscoutListingSortType.Newest.value,
-        validate_default=True
-    )
 
-    @field_validator(
-        "sorting",
-        mode="after"
+    sorting: Literal[
+        "-firstactivation",
+        "-price",
+        "price",
+        "-rooms",
+        "rooms",
+        "-livingspace",
+        "livingspace"
+    ] = Field(
+        default="-firstactivation",
+        description="Sorting type identifier"
     )
-    @classmethod
-    def map_sorting_type(cls, sorting_type: str) -> str:
-        """Maps sorting type ID to API parameter"""
-        try:
-            return cls.SORTING_MAP[sorting_type]
-        except KeyError as e:
-            return "-firstactivation"
-
-    @field_serializer(
-        "haspromotion",
-        "newbuilding"
-    )
-    @classmethod
-    def serialize_booleans(cls, value: bool) -> str:
-        """Converts Python-type booleans to JSON equivalents"""
-        return "true" if value else "false"

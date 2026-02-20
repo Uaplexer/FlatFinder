@@ -9,7 +9,6 @@ from src.base_schemas import OrderDirectionQuery
 
 @dataclass
 class PostListingQuery:
-    sort_by: ListingOrderType = Query(ListingOrderType.DateCreated)
     estate_types: list[ListingEstateType] = Query(ListingEstateType.Apartment)
     distribution_types: list[ListingDistributionType] = Query(ListingDistributionType.Rent)
 

@@ -21,7 +21,7 @@ class WgGesuchtTranslator(QueryTranslator[WgGesuchtListingQuery]):
 
         return query
 
-    def translate(self, query: dict) -> WgGesuchtListingQuery:
+    def translate(self, query: dict):
         categories = []
         for estate_type in query["estate_types"]:
             categories.extend(
@@ -34,6 +34,6 @@ class WgGesuchtTranslator(QueryTranslator[WgGesuchtListingQuery]):
             rMax=query["price_max"],
             sMin=query["living_area_m2_min"],
             categories=categories,
-            sort_column=WgGesuchtListingQuery.map_sort_column(query["sort_by"]),
+            sort_column=0,
             sort_order=0,
         )
