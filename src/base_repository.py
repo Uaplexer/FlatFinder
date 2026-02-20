@@ -1,9 +1,11 @@
+from typing import Type
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 
-class BaseRepository:
-    model = None
+class BaseRepository[T]:
+    model: Type[T] | None = None
 
     def __init__(self, db: AsyncSession):
         self.db = db
