@@ -18,7 +18,7 @@ class RequestStatePublisher(BaseStatePublisher):
             "id": int(data.get("id", 0)),
             "status": data.get("status"),
             "interval_minutes": int(data.get("interval_minutes", 0)),
-            "next_cycle": datetime.fromisoformat(data.get("next_cycle")),
+            "next_cycle": datetime.fromisoformat(data.get("next_cycle", '')),
             "sources_total": int(data.get("sources_total", 0)),
             "sources_finished": int(data.get("sources_finished", 0)),
             "found_new": int(data.get("found_new", 0)),
