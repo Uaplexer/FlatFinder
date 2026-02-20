@@ -1,14 +1,11 @@
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar
-
-Q = TypeVar("Q")
 
 
-class QueryTranslator(ABC, Generic[Q]):
+class QueryTranslator[QueryModel](ABC):
 
     async def pre_process_query(self, query: dict, client) -> dict:
         return query
 
     @abstractmethod
-    def translate(self, query: dict) -> Q:
+    def translate(self, query: dict) -> QueryModel:
         ...
