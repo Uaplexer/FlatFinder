@@ -22,7 +22,7 @@ class FavoriteService:
                 await self.uow.favorites.delete(existing)
                 return None
 
-            favorite = Favorite(listing_id, listing)
+            favorite = Favorite(listing_id=listing_id)
             self.uow.favorites.add(favorite)
 
             return favorite
