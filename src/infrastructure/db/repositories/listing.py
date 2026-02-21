@@ -10,7 +10,7 @@ from src.domain.common.base_enums import OrderDirection
 from src.infrastructure.db.di import DbSession
 from src.infrastructure.db.repositories.base import BaseRepository
 from src.infrastructure.db.orm import Listing
-from src.domain.common.interfaces.repository import IListingRepository
+from domain.common.interfaces.repositories.listing import IListingRepository
 
 
 class ListingRepository(BaseRepository[Listing], IListingRepository):

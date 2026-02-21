@@ -7,7 +7,7 @@ from sqlalchemy.orm import joinedload
 from src.infrastructure.db.di import DbSession
 from src.infrastructure.db.repositories.base import BaseRepository
 from src.infrastructure.db.orm import RequestSource, Request
-from src.domain.common.interfaces.repository import IRequestRepository
+from domain.common.interfaces.repositories.request import IRequestRepository
 
 
 class RequestRepository(BaseRepository[Request], IRequestRepository):

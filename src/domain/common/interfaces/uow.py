@@ -1,6 +1,8 @@
 from abc import ABC, abstractmethod
-from src.domain.common.interfaces.repository import IRequestRepository, IListingRepository, IFavoriteRepository
 
+from src.domain.common.interfaces.repositories.request import IRequestRepository
+from src.domain.common.interfaces.repositories.listing import IListingRepository
+from src.domain.common.interfaces.repositories.favorite import IFavoriteRepository
 
 class IUnitOfWork(ABC):
 
