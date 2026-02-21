@@ -1,11 +1,11 @@
 from abc import ABC, abstractmethod
 
 
-class QueryTranslator[QueryModel](ABC):
+class QueryTranslator[RawQuery, QueryModel](ABC):
 
-    async def pre_process_query(self, query: dict, client) -> dict:
+    async def pre_process_query(self, query: RawQuery, client) -> RawQuery:
         return query
 
     @abstractmethod
-    def translate(self, query: dict) -> QueryModel:
+    def translate(self, query: RawQuery) -> QueryModel:
         ...

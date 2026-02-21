@@ -1,6 +1,7 @@
 from abc import abstractmethod, ABC
 from typing import Sequence
 
+
 class DataExtractor[RawData, ProcessedData, Item](ABC):
 
     def post_fetch_hook(self, raw_data: RawData) -> ProcessedData:
@@ -11,5 +12,5 @@ class DataExtractor[RawData, ProcessedData, Item](ABC):
         ...
 
     @abstractmethod
-    def get_total_count(self, data: ProcessedData) -> int:
+    def get_total_count(self, data: RawData) -> int:
         ...

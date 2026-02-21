@@ -4,7 +4,7 @@ from src.infrastructure.flat.crawlers.immobilienscout.schemas import Immobiliens
 from src.infrastructure.flat.crawlers.translator import QueryTranslator
 
 
-class ImmobilienscoutTranslator(QueryTranslator[ImmobilienscoutListingQuery]):
+class ImmobilienscoutTranslator(QueryTranslator[dict, ImmobilienscoutListingQuery]):
     RESULT_LIMIT = 50
 
     def translate(self, query: dict):

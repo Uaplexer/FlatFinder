@@ -1,7 +1,5 @@
 from re import compile
 
-from bs4 import BeautifulSoup
-
 from src.infrastructure.db.orm import Listing, Location, Image
 from src.infrastructure.flat.crawlers.extractor import DataExtractor
 
@@ -59,7 +57,7 @@ class ImmoweltExtractor(DataExtractor[dict, dict, Listing]):
 
         return entries
 
-    def get_total_count(self, data: BeautifulSoup) -> int:
+    def get_total_count(self, data) -> int:
         element = data.select_one('h1.css-11qje6p')
         if not element:
             return self.RESULT_LIMIT

@@ -4,7 +4,7 @@ from src.infrastructure.flat.crawlers.immowelt.schemas import ImmoweltListingQue
 from src.infrastructure.flat.crawlers.translator import QueryTranslator
 
 
-class ImmoweltTranslator(QueryTranslator[ImmoweltListingQuery]):
+class ImmoweltTranslator(QueryTranslator[dict, ImmoweltListingQuery]):
     LOCATION_API_URL = 'https://www.immowelt.de/search-mfe-bff/autocomplete'
     from src.infrastructure.flat.crawlers.crawler import Crawler
     HEADERS = Crawler.HEADERS

@@ -3,7 +3,7 @@ from src.infrastructure.flat.crawlers.translator import QueryTranslator
 from src.infrastructure.flat.crawlers.wggesucht.schemas import WgGesuchtListingQuery
 
 
-class WgGesuchtTranslator(QueryTranslator[WgGesuchtListingQuery]):
+class WgGesuchtTranslator(QueryTranslator[dict, WgGesuchtListingQuery]):
     LOCATION_API_URL = "https://www.wg-gesucht.de/api/location/cities/names"
     HEADERS = Crawler.HEADERS
 
