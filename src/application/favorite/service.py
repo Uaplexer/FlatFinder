@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import Depends
 
 from src.infrastructure.db.orm import Favorite
-from src.application.unit_of_work.uow import UnitOfWork, UOW
+from src.infrastructure.db.uow import UnitOfWork, UOW
 
 
 class FavoriteService:

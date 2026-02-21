@@ -3,12 +3,13 @@ from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.infrastructure.db.di import DbSession
-from src.application.listing.repository import ListingRepository
-from src.application.request.repository import RequestRepository
-from src.application.favorite.repository import FavoriteRepository
+from src.infrastructure.db.repositories.listing import ListingRepository
+from src.infrastructure.db.repositories.request import RequestRepository
+from src.infrastructure.db.repositories.favorite import FavoriteRepository
+from src.domain.common.interfaces.uow import IUnitOfWork
 
 
-class UnitOfWork:
+class UnitOfWork(IUnitOfWork):
     def __init__(self, session: AsyncSession):
         self.session = session
         self._repos: dict = {}

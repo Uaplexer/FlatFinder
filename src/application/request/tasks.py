@@ -4,7 +4,7 @@ from src.infrastructure.redis.di import get_redis
 from src.application.common.events.in_memory_event_bus import build_event_bus
 from src.application.request_source.state import RequestSourceStatePublisher, RequestSourceStateManager
 from src.application.request.state import RequestStatePublisher, RequestStateManager
-from src.application.unit_of_work.uow import UnitOfWork
+from src.infrastructure.db.uow import UnitOfWork
 from src.core.config import settings
 from src.infrastructure.db.config import async_session_maker
 from src.infrastructure.redis.client import redis_client

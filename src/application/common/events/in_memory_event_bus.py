@@ -17,7 +17,7 @@ from src.domain.request.events import RequestCreatedEvent, RequestSourceStartedE
     RequestSourceFailedEvent, RequestFinishedEvent
 from src.application.request.state import RequestStateManager, RequestStateMan
 from src.application.request_source.state import RequestSourceStateManager, RequestSourceStateMan
-from src.application.unit_of_work.uow import UnitOfWork, UOW
+from src.infrastructure.db.uow import UnitOfWork, UOW
 
 from src.application.common.events.event_handler import EventHandler
 from src.domain.common.event import DomainEvent
@@ -71,7 +71,7 @@ def build_event_bus(
         RequestCycleFinishedHandler(uow, request_state_manager)
     )
 
-    bus.register(NewListingsFoundEvent, NewListingsFoundHandler(redis, settings.telegram))
+    # bus.register(NewListingsFoundEvent, NewListingsFoundHandler(redis, settings.telegram))
 
     return bus
 

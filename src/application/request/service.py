@@ -9,7 +9,7 @@ from src.domain.request.events import RequestCreatedEvent, RequestSourceStartedE
     RequestSourceFinishedEvent, RequestFinishedEvent
 from src.core.log import get_logger
 from src.core.config import CrawlConfig, settings
-from src.application.unit_of_work.uow import UnitOfWork, UOW
+from src.infrastructure.db.uow import UnitOfWork, UOW
 from src.application.request.enums import RequestStatus
 from src.infrastructure.db.orm import Request, RequestSource
 
