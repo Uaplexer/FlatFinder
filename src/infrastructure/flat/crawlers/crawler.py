@@ -1,7 +1,7 @@
 from enum import Enum
 from math import inf
 from abc import ABC, abstractmethod
-from typing import Any, Sequence
+from typing import Any, Sequence, AsyncGenerator
 from urllib.parse import urlencode
 
 from httpx import AsyncClient
@@ -57,18 +57,30 @@ class Crawler[RawPage, QueryModel, ResultItem](ABC):
     def get_start_page(self) -> int:
         return 1
 
-    async def get_results(self, query: dict) -> Sequence[ResultItem]:
-        async with (self.client or AsyncClient()) as client:
+    def get_next_page(self, current_page: Any, raw_page: RawPage, processed_page: Any, new_items: Sequence[ResultItem]) -> Any:
+        return current_page + 1
+
+    async def get_results(self, query: Any) -> Sequence[ResultItem]:
+        results = []
+        async for batch in self.yield_results(query):
+            results.extend(batch)
+        return results
+
+    async def yield_results(self, query: Any) -> AsyncGenerator[Sequence[ResultItem], None]:
+        client = self.client or AsyncClient()
+        owns_client = self.client is None
+
+        try:
             query = await self.translator.pre_process_query(query, client)
 
             translated_query = self.translator.translate(query)
             api_url = self.construct_fetch_url(translated_query)
 
-            all_results: list[ResultItem] = []
-
+            yielded_items_count = 0
             current_page_number = self.get_start_page()
             total_available_listings = inf
-            while len(all_results) < min(total_available_listings, self.RESULT_LIMIT):
+
+            while yielded_items_count < min(total_available_listings, self.RESULT_LIMIT):
                 raw_page = await self._fetch_page(api_url, current_page_number, client)
                 if not raw_page:
                     break
@@ -82,7 +94,10 @@ class Crawler[RawPage, QueryModel, ResultItem](ABC):
                 if not new_items:
                     break
 
-                all_results.extend(new_items)
-                current_page_number += 1
-
-            return all_results
+                yield new_items
+                yielded_items_count += len(new_items)
+                
+                current_page_number = self.get_next_page(current_page_number, raw_page, processed, new_items)
+        finally:
+            if owns_client:
+                await client.aclose()
