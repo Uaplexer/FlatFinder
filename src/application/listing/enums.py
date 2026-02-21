@@ -8,11 +8,6 @@ class ListingOrderType(str, Enum):
     LivingSpace = 'living_space'
 
 
-class ListingPriceType(str, Enum):
-    CalculatedTotalRent = 'calculatedtotalrent'
-    RentPerMonth = 'rentpermonth'
-
-
 class ListingDistributionType(str, Enum):
     Rent = 'rent'
     Buy = 'buy'

@@ -1,10 +1,6 @@
-from enum import Enum
 from typing import ClassVar, Literal
 
-from pydantic import Field, BaseModel, ConfigDict, field_validator, field_serializer
-
-from src.application.listing.enums import ListingPriceType
-
+from pydantic import Field, BaseModel, ConfigDict
 
 
 class ImmobilienscoutListingQuery(BaseModel):
@@ -66,9 +62,9 @@ class ImmobilienscoutListingQuery(BaseModel):
     pagesize: int = Field(description="Results per page", default=20)
     petsallowedtypes: list[str] | None = Field(title="Haustiere", default=None)
     price: str | None = Field(title="Kalt/Warmmiete in €", default=None)
-    pricetype: ListingPriceType = Field(
+    pricetype: Literal['calculatedtotalrent', 'rentpermonth'] = Field(
         description="Warm or net rent",
-        default=ListingPriceType.CalculatedTotalRent.value
+        default='calculatedtotalrent'
     )
 
     realestatetype: Literal['houserent', 'housebuy', 'apartmentrent', 'apartmentbuy'] = Field(
