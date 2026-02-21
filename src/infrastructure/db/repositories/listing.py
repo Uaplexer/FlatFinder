@@ -8,11 +8,12 @@ from src.application.common.pagination_base import PaginationBase
 from src.application.listing.enums import ListingOrderType
 from src.domain.common.base_enums import OrderDirection
 from src.infrastructure.db.di import DbSession
-from src.domain.common.base_repository import BaseRepository
+from src.infrastructure.db.repositories.base import BaseRepository
 from src.infrastructure.db.orm import Listing
+from src.domain.common.interfaces.repository import IListingRepository
 
 
-class ListingRepository(BaseRepository[Listing]):
+class ListingRepository(BaseRepository[Listing], IListingRepository):
     model = Listing
 
     ORDER_MAPPING = {

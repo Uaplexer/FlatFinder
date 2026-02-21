@@ -2,13 +2,14 @@ from typing import Annotated
 
 from fastapi import Depends
 
-from src.domain.common.base_repository import BaseRepository
+from src.infrastructure.db.repositories.base import BaseRepository
 from src.infrastructure.db.di import DbSession
 
 from src.infrastructure.db.orm import Favorite
+from src.domain.common.interfaces.repository import IFavoriteRepository
 
 
-class FavoriteRepository(BaseRepository[Favorite]):
+class FavoriteRepository(BaseRepository[Favorite], IFavoriteRepository):
     model = Favorite
 
     async def get_by_listing_id(self, listing_id: int) -> Favorite | None:
