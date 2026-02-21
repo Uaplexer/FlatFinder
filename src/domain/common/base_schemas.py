@@ -3,7 +3,7 @@ from typing import Optional, Annotated
 
 from fastapi import Query, Depends
 
-from src.base_enums import OrderDirection
+from src.domain.common.base_enums import OrderDirection
 
 
 @dataclass
