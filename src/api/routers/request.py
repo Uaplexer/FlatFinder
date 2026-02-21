@@ -21,7 +21,7 @@ async def create_request(
         redis: Redis,
         request_service: RequestServ,
         query: PostListingQueryRequest,
-        check_interval_minutes: int = Query()
+        check_interval_minutes: int = Query(...)
 ):
     request_obj = await request_service.create_request(
         query.__dict__,

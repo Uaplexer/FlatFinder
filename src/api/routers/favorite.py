@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from src.application.favorite.repository import FavoriteRepo
+from src.infrastructure.db.repositories.favorite import FavoriteRepo
 
 router = APIRouter()
 

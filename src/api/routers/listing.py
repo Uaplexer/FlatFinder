@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
 from src.application.favorite.service import FavoriteServ
-from src.application.listing.repository import ListingRepo
+from src.infrastructure.db.repositories.listing import ListingRepo
 from src.application.listing.schemas import GetListingOrderQueryRequest
 from src.domain.common.base_schemas import Pagination
 
