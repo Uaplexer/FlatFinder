@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import Depends
 
-from src.base_repository import BaseRepository
+from src.domain.common.base_repository import BaseRepository
 from src.infrastructure.db.di import DbSession
 
 from src.infrastructure.db.orm import Favorite

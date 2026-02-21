@@ -4,7 +4,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from src.infrastructure.db.const import datetime_tz
 from src.domain.common.base_entity import BaseEntity
-from src.utils import get_utc_now
+from src.core.utils import get_utc_now
 
 
 class AuditableEntity(BaseEntity):

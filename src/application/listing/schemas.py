@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import Depends, Query
 
 from src.application.listing.enums import ListingOrderType, ListingEstateType, ListingDistributionType
-from src.base_schemas import OrderDirectionQuery
+from src.domain.common.base_schemas import OrderDirectionQuery
 
 
 @dataclass

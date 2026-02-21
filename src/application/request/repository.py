@@ -5,7 +5,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import joinedload
 
 from src.infrastructure.db.di import DbSession
-from src.base_repository import BaseRepository
+from src.domain.common.base_repository import BaseRepository
 from src.infrastructure.db.orm import RequestSource, Request
 
 

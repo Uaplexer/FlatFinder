@@ -6,9 +6,9 @@ from sqlalchemy.orm import joinedload
 
 from src.application.common.pagination_base import PaginationBase
 from src.application.listing.enums import ListingOrderType
-from src.base_enums import OrderDirection
+from src.domain.common.base_enums import OrderDirection
 from src.infrastructure.db.di import DbSession
-from src.base_repository import BaseRepository
+from src.domain.common.base_repository import BaseRepository
 from src.infrastructure.db.orm import Listing
 
 
