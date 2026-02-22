@@ -10,22 +10,28 @@ class FavoriteService:
     def __init__(self, uow: UnitOfWork):
         self.uow = uow
 
-    async def toggle(self, listing_id: int) -> Favorite | None:
-        async with self.uow:
-            listing = await self.uow.listings.get_by_id(listing_id)
+    async def toggle(self, listing_id: int):
+        async with self.uow as uow:
+            listing = await uow.listings.get(listing_id)
             if not listing:
-                return None
+                return False
 
-            existing = await self.uow.favorites.get_by_listing_id(listing_id)
+            existing = await uow.favorites.get_by_listing_id(listing_id)
 
             if existing:
-                await self.uow.favorites.delete(existing)
-                return None
+                await uow.favorites.delete(existing)
+                await uow.commit()
+                return False
 
             favorite = Favorite(listing_id=listing_id)
-            self.uow.favorites.add(favorite)
+            uow.favorites.add(favorite)
+            await uow.commit()
 
-            return favorite
+            return True
+
+    async def get_all(self):
+        async with self.uow as uow:
+            return await uow.favorites.get_all()
 
 
 def get_favorite_service(uow: UOW):

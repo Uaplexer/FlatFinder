@@ -1,12 +1,12 @@
 from abc import ABC, abstractmethod
-from typing import Sequence
+from typing import Sequence, Any
 
 from src.infrastructure.db.orm import Listing
 
 
 class IListingRepository(ABC):
     @abstractmethod
-    async def get_by_id(self, _id: int) -> Listing | None:
+    async def get(self, _id: int) -> Listing | None:
         ...
 
     @abstractmethod
@@ -14,7 +14,7 @@ class IListingRepository(ABC):
         ...
 
     @abstractmethod
-    async def create_multiple(self, models: Sequence[Listing]) -> list[Listing]:
+    async def add_all(self, models: Sequence[Listing]) -> list[Listing]:
         ...
 
     @abstractmethod

@@ -6,7 +6,7 @@ from src.infrastructure.db.repositories.base import BaseRepository
 from src.infrastructure.db.di import DbSession
 
 from src.infrastructure.db.orm import Favorite
-from domain.common.interfaces.repositories.favorite import IFavoriteRepository
+from src.domain.common.interfaces.repositories.favorite import IFavoriteRepository
 
 
 class FavoriteRepository(BaseRepository[Favorite], IFavoriteRepository):

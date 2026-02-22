@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence
+from typing import Annotated, Sequence, Any
 
 from fastapi import Depends
 from sqlalchemy import select, tuple_, desc, asc, text
@@ -10,7 +10,7 @@ from src.domain.common.base_enums import OrderDirection
 from src.infrastructure.db.di import DbSession
 from src.infrastructure.db.repositories.base import BaseRepository
 from src.infrastructure.db.orm import Listing
-from domain.common.interfaces.repositories.listing import IListingRepository
+from src.domain.common.interfaces.repositories.listing import IListingRepository
 
 
 class ListingRepository(BaseRepository[Listing], IListingRepository):
@@ -23,7 +23,7 @@ class ListingRepository(BaseRepository[Listing], IListingRepository):
         ListingOrderType.LivingSpace: model.living_space_m2
     }
 
-    async def get_by_id(self, _id: int):
+    async def get(self, _id: int):
         return await self.db.get_one(self._select(), _id)
 
     async def get_paginated_ordered(self,
@@ -44,7 +44,7 @@ class ListingRepository(BaseRepository[Listing], IListingRepository):
                                                    page,
                                                    per_page)
 
-    async def create_multiple(self, models: Sequence[Listing]) -> list[Listing]:
+    async def add_all(self, models: Sequence[Listing]) -> list[Listing]:
         unique = {}
         for m in models:
             key = (m.external_id, m.portal)

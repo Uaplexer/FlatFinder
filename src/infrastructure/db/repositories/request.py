@@ -7,13 +7,13 @@ from sqlalchemy.orm import joinedload
 from src.infrastructure.db.di import DbSession
 from src.infrastructure.db.repositories.base import BaseRepository
 from src.infrastructure.db.orm import RequestSource, Request
-from domain.common.interfaces.repositories.request import IRequestRepository
+from src.domain.common.interfaces.repositories.request import IRequestRepository
 
 
 class RequestRepository(BaseRepository[Request], IRequestRepository):
     model = Request
 
-    async def get_by_id(self, _id: int) -> Request | None:
+    async def get(self, _id: int) -> Request | None:
         return await self.db.get(self.model, _id)
 
     async def get_all(self):
@@ -40,7 +40,7 @@ class RequestRepository(BaseRepository[Request], IRequestRepository):
                 .filter_by(request_id=request_id))
         return (await self.db.execute(stmt)).scalars().unique().all()
 
-    async def create(self, request: Request) -> Request:
+    async def add(self, request: Request) -> Request:
         self.db.add(request)
 
         await self.db.flush()
@@ -48,7 +48,7 @@ class RequestRepository(BaseRepository[Request], IRequestRepository):
         return request
 
     async def update_fields(self, _id: int, values: dict) -> Request | None:
-        obj = await self.get_by_id(_id)
+        obj = await self.get(_id)
         if not obj:
             return None
 
@@ -58,7 +58,7 @@ class RequestRepository(BaseRepository[Request], IRequestRepository):
         await self.db.flush()
         return obj
 
-    async def create_sources(self, sources: list[RequestSource]):
+    async def add_sources(self, sources: list[RequestSource]):
         self.db.add_all(sources)
 
         return sources

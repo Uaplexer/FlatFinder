@@ -27,34 +27,35 @@ class RequestService:
         self.crawl_config = crawl_config
 
     async def get_all(self):
-        async with self.uow:
-            return await self.uow.requests.get_all_with_sources()
+        async with self.uow as uow:
+            return await uow.requests.get_all_with_sources()
 
     async def get_by_id(self, request_id: int):
-        async with self.uow:
-            return await self.uow.requests.get_by_id(request_id)
+        async with self.uow as uow:
+            return await uow.requests.get(request_id)
 
     async def get_sources(self, request_id: int) -> Sequence[RequestSource]:
-        async with self.uow:
-            return await self.uow.requests.get_sources(request_id)
+        async with self.uow as uow:
+            return await uow.requests.get_sources(request_id)
 
     async def create_request(self, query: dict, interval_minutes: int):
         logger.info("Creating request", extra={"query": query, "interval": interval_minutes})
-        async with self.uow:
+        async with self.uow as uow:
             request = Request(
                 query=query,
                 status=RequestStatus.running,
                 interval_minutes=interval_minutes,
                 next_cycle=datetime.now(timezone.utc) + timedelta(minutes=interval_minutes)
             )
-            await self.uow.requests.create(request)
+            await uow.requests.add(request)
 
             sources = [
                 RequestSource(request_id=request.id, crawler_name=crawler.NAME)
                 for crawler in self.crawl_config.crawlers
             ]
 
-            await self.uow.requests.create_sources(sources)
+            await uow.requests.add_sources(sources)
+            await uow.commit()
 
         await self.event_bus.publish(RequestCreatedEvent(request, sources))
 
@@ -79,7 +80,7 @@ class RequestService:
             try:
                 listings = await crawler_class().get_results(source.request.query)
 
-                new_listings = await self.uow.listings.create_multiple(listings)
+                new_listings = await self.uow.listings.add_all(listings)
 
                 new_listings_count = len(new_listings)
 

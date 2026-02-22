@@ -6,7 +6,7 @@ from src.infrastructure.db.orm import Request, RequestSource
 
 class IRequestRepository(ABC):
     @abstractmethod
-    async def get_by_id(self, _id: int) -> Request | None:
+    async def get(self, _id: int) -> Request | None:
         ...
 
     @abstractmethod
@@ -30,7 +30,7 @@ class IRequestRepository(ABC):
         ...
 
     @abstractmethod
-    async def create(self, request: Request) -> Request:
+    async def add(self, request: Request) -> Request:
         ...
 
     @abstractmethod
@@ -38,5 +38,5 @@ class IRequestRepository(ABC):
         ...
 
     @abstractmethod
-    async def create_sources(self, sources: list[RequestSource]) -> list[RequestSource]:
+    async def add_sources(self, sources: list[RequestSource]) -> list[RequestSource]:
         ...
