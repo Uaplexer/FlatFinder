@@ -27,35 +27,34 @@ class RequestService:
         self.crawl_config = crawl_config
 
     async def get_all(self):
-        async with self.uow as uow:
-            return await uow.requests.get_all_with_sources()
+        async with self.uow:
+            return await self.uow.requests.get_all_with_sources()
 
     async def get_by_id(self, request_id: int):
-        async with self.uow as uow:
-            return await uow.requests.get(request_id)
+        async with self.uow:
+            return await self.uow.requests.get(request_id)
 
     async def get_sources(self, request_id: int) -> Sequence[RequestSource]:
-        async with self.uow as uow:
-            return await uow.requests.get_sources(request_id)
+        async with self.uow:
+            return await self.uow.requests.get_sources(request_id)
 
     async def create_request(self, query: dict, interval_minutes: int):
         logger.info("Creating request", extra={"query": query, "interval": interval_minutes})
-        async with self.uow as uow:
+        async with self.uow:
             request = Request(
                 query=query,
                 status=RequestStatus.running,
                 interval_minutes=interval_minutes,
                 next_cycle=datetime.now(timezone.utc) + timedelta(minutes=interval_minutes)
             )
-            await uow.requests.add(request)
+            await self.uow.requests.add(request)
 
             sources = [
                 RequestSource(request_id=request.id, crawler_name=crawler.NAME)
                 for crawler in self.crawl_config.crawlers
             ]
 
-            await uow.requests.add_sources(sources)
-            await uow.commit()
+            await self.uow.requests.add_sources(sources)
 
         await self.event_bus.publish(RequestCreatedEvent(request, sources))
 

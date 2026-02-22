@@ -11,8 +11,8 @@ class RequestCycleFinishedHandler(EventHandler[RequestFinishedEvent]):
         self.request_state_manager = request_state_manager
 
     async def handle(self, event: RequestFinishedEvent):
-        async with self.uow as uow:
-            request = await uow.requests.get(event.request_id)
+        async with self.uow:
+            request = await self.uow.requests.get(event.request_id)
             if not request:
                 return
 
