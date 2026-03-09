@@ -22,10 +22,10 @@ export interface SelectOption<T = unknown> {
 
 @Component({
   selector: 'app-select',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet, ClickOutsideDirective],
   templateUrl: './select.component.html',
   styleUrl: './select.component.sass',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectComponent<T = unknown> implements FormValueControl<T | null> {
   readonly value = model<T | null>(null);

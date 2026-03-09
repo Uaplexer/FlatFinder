@@ -13,6 +13,9 @@ import {
 @Component({
   selector: 'app-toast-container',
   imports: [NgIcon],
+  templateUrl: './toast-container.html',
+  styleUrl: './toast-container.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     provideIcons({
       lucideCircleCheckBig,
@@ -22,9 +25,6 @@ import {
       lucideX,
     }),
   ],
-  templateUrl: './toast-container.html',
-  styleUrl: './toast-container.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     class: 'toast-container',
     role: 'region',

@@ -1,4 +1,12 @@
-import { Component, computed, ElementRef, inject, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  output,
+  signal,
+} from '@angular/core';
 
 import { ListingRequestFormModel, ListingRequestFormPayload } from './listing-request-form-model';
 import { Field, form, max, min, required, validate } from '@angular/forms/signals';
@@ -10,6 +18,7 @@ import { ButtonComponent } from '@shared/ui/button/button.component';
   imports: [Field, InputComponent, ButtonComponent],
   templateUrl: './listing-request-form.html',
   styleUrl: './listing-request-form.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(submit)': 'submit($event)',
   },

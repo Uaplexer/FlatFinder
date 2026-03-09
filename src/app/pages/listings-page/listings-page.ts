@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { Listing } from '@entities/listing/listing-model';
 import { PaginationBase } from '@shared/api/api-model';
 import { ListingBlock } from '@features/listing/ui/listing-block/listing-block';
@@ -12,6 +12,7 @@ import { first } from 'rxjs';
   imports: [ListingBlock, PaginationComponent],
   templateUrl: './listings-page.html',
   styleUrl: './listings-page.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'container' },
 })
 export class ListingsPage {

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ListingHttpClient } from '@features/listing/api/listing-http-client';
 import { RequestHttpClient } from '@features/request/api/request-http-client';
 import { ButtonComponent } from '@shared/ui/button/button.component';
@@ -10,6 +10,7 @@ import { first } from 'rxjs';
   imports: [ButtonComponent],
   templateUrl: './listing-admin-page.html',
   styleUrl: './listing-admin-page.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'container' },
 })
 export class ListingAdminPage {

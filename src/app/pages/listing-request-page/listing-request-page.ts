@@ -7,6 +7,7 @@ import {
   OnDestroy,
   signal,
   viewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 import { finalize } from 'rxjs';
@@ -25,16 +26,17 @@ import { wsUrl } from '@shared/api/api-const';
   imports: [ButtonComponent, ListingRequestForm, RequestBlock],
   templateUrl: './listing-request-page.html',
   styleUrl: './listing-request-page.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'container' },
   providers: [WebsocketService],
 })
 export class ListingRequestPage implements OnInit, OnDestroy {
-  initialRequests = input.required<ListingRequest[]>();
-  formComponent = viewChild.required<ListingRequestForm>(ListingRequestForm);
-
   #ws = inject(WebsocketService);
   #toastService = inject(ToastService);
   #requestHttpClient = inject(RequestHttpClient);
+
+  initialRequests = input.required<ListingRequest[]>();
+  formComponent = viewChild.required<ListingRequestForm>(ListingRequestForm);
 
   requests = signal<Map<number, ListingRequest>>(new Map());
   requestValues = computed(() => Array.from(this.requests().values()));

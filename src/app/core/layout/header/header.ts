@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { NgIcon, provideIcons } from '@ng-icons/core';
@@ -21,6 +21,7 @@ import { InputComponent } from '@shared/ui/input/input.component';
   imports: [RouterLink, RouterLinkActive, NgIcon, InputComponent],
   templateUrl: './header.html',
   styleUrl: './header.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     provideIcons({
       lucideHouse,
