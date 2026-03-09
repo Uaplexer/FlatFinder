@@ -1,9 +1,11 @@
-from typing import Annotated, Sequence, Any
+from typing import Annotated, Sequence
 
 from fastapi import Depends
 from sqlalchemy import select, tuple_, desc, asc, text
 from sqlalchemy.orm import joinedload
 
+from src.core.utils import paginate_async
+from src.infrastructure.db.orm import Favorite
 from src.application.common.pagination_base import PaginationBase
 from src.application.listing.enums import ListingOrderType
 from src.domain.common.base_enums import OrderDirection
@@ -24,25 +26,56 @@ class ListingRepository(BaseRepository[Listing], IListingRepository):
     }
 
     async def get(self, _id: int):
-        return await self.db.get_one(self._select(), _id)
+        return await self.db.get_one(self.model, _id)
+
+    async def get_all_favorite(self):
+        query = (
+            select(Favorite)
+            .options(joinedload(Favorite.listing).joinedload(Listing.images))
+        )
+
+        result = await self.db.execute(query)
+
+        favorites = result.scalars().unique().all()
+
+        res = []
+
+        for favorite in favorites:
+            favorite.listing.is_favorite = True
+            res.append(favorite.listing)
+
+        return res
 
     async def get_paginated_ordered(self,
                                     page: int | None,
                                     per_page: int | None,
                                     order_by: ListingOrderType,
                                     order_direction: OrderDirection
-                                    ) -> PaginationBase[Listing]:
+                                    ) -> PaginationBase:
 
-        query = self._select().options(joinedload(self.model.images), joinedload(self.model.location))
+        favorite_exists = (
+            select(self.model.id)
+            .where(Favorite.listing_id == self.model.id)
+            .exists()
+        )
+
+        query = select(self.model, favorite_exists.label("is_favorite")).options(joinedload(self.model.images))
 
         order_func = desc if order_direction.value == OrderDirection.desc else asc
 
         query = query.order_by(order_func(self._map_order_type(order_by)))
 
-        return await PaginationBase.paginate_async(self.db,
-                                                   query,
-                                                   page,
-                                                   per_page)
+        result, count, total_pages = await paginate_async(self.db, query, page, per_page)
+
+        items = [
+            {
+                **listing.__dict__,
+                "is_favorite": is_favorite
+            }
+            for listing, is_favorite in result
+        ]
+
+        return PaginationBase(items=items, page=page, page_size=per_page, total_pages=total_pages, total=count)
 
     async def add_all(self, models: Sequence[Listing]) -> list[Listing]:
         unique = {}

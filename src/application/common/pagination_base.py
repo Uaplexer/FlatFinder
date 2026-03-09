@@ -1,8 +1,8 @@
-from math import ceil
 from typing import Sequence
 
-from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from src.core.utils import paginate_async
 
 
 class PaginationBase[T]:
@@ -21,12 +21,7 @@ class PaginationBase[T]:
 
     @staticmethod
     async def paginate_async(db: AsyncSession, query, page: int = 1, per_page: int = 20):
-        count = await db.scalar(select(func.count()).select_from(query.subquery())) or 0
-        total_pages = ceil(count / per_page) if per_page > 0 else 0
-        page = total_pages if page > total_pages else page
-
-        paginated_query = query.limit(per_page).offset(max((page - 1), 0) * per_page)
-        data = (await db.execute(paginated_query)).unique().scalars().all()
+        data, count, total_pages = await paginate_async(db, query)
 
         return PaginationBase(
             items=data,

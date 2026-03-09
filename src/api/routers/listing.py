@@ -19,6 +19,11 @@ async def get_listings_paginated(listing_repository: ListingRepo,
         order.order_direction,)
 
 
+@router.get('/favorites')
+async def get_all_favorite_listings(listing_repository: ListingRepo):
+    return await listing_repository.get_all_favorite()
+
+
 @router.post('/{listing_id}/favorite')
 async def toggle(listing_id: int, service: FavoriteServ):
     return await service.toggle(listing_id)

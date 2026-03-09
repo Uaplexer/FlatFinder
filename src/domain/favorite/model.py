@@ -10,4 +10,4 @@ class Favorite(AuditableEntity):
 
     listing_id: Mapped[int] = mapped_column(ForeignKey("listings.id", ondelete='CASCADE'))
 
-    listing: Mapped['Listing'] = relationship(back_populates='favorites')
+    listing: Mapped['Listing'] = relationship(back_populates='favorite')

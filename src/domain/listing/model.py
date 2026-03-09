@@ -53,4 +53,5 @@ class Listing(AuditableEntity):
     location: Mapped['Location'] = relationship(back_populates='listing')
 
     images: Mapped[List['Image']] = relationship(back_populates='listing', cascade='all,delete')
-    favorites: Mapped[List['Favorite']] = relationship(back_populates='listing', cascade='all,delete')
+
+    favorite: Mapped['Favorite'] = relationship(back_populates='listing', cascade='all,delete')

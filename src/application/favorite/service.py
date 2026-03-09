@@ -28,8 +28,7 @@ class FavoriteService:
             return True
 
     async def get_all(self):
-        async with self.uow:
-            return await self.uow.favorites.get_all()
+        return await self.uow.favorites.get_all()
 
 
 def get_favorite_service(uow: UOW):
