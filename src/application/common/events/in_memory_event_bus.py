@@ -71,7 +71,7 @@ def build_event_bus(
         RequestCycleFinishedHandler(uow, request_state_manager)
     )
 
-    # bus.register(NewListingsFoundEvent, NewListingsFoundHandler(redis, settings.telegram))
+    bus.register(NewListingsFoundEvent, NewListingsFoundHandler(redis, settings.telegram))
 
     return bus
 
