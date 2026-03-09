@@ -27,16 +27,18 @@ class RequestService:
         self.crawl_config = crawl_config
 
     async def get_all(self):
-        async with self.uow:
-            return await self.uow.requests.get_all_with_sources()
+        return await self.uow.requests.get_all_with_sources()
 
     async def get_by_id(self, request_id: int):
-        async with self.uow:
-            return await self.uow.requests.get(request_id)
+        return await self.uow.requests.get(request_id)
 
     async def get_sources(self, request_id: int) -> Sequence[RequestSource]:
+        return await self.uow.requests.get_sources(request_id)
+
+    async def delete_all(self):
         async with self.uow:
-            return await self.uow.requests.get_sources(request_id)
+            await self.uow.requests.delete_all()
+
 
     async def create_request(self, query: dict, interval_minutes: int):
         logger.info("Creating request", extra={"query": query, "interval": interval_minutes})
