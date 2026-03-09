@@ -1,5 +1,6 @@
 export interface Listing {
-  id: string;
+  id: number;
+  external_id: string;
   title: string;
   description: string;
 
@@ -11,6 +12,8 @@ export interface Listing {
 
   living_space_m2: number;
   rooms: number;
+
+  is_favorite: boolean;
 
   created_at: string;
 

@@ -18,6 +18,16 @@ export class ListingHttpClient {
     });
   }
 
+  getFavoriteListings$(page = 1, pageSize = 30) {
+    return this.#httpClient.get<Listing[]>(`${this.#apiUrl}/favorites`, {
+      params: { page: page, per_page: pageSize },
+    });
+  }
+
+  toggleFavorite$(listingId: number) {
+    return this.#httpClient.post(`${this.#apiUrl}/${listingId}/favorite`, null);
+  }
+
   removeAllListings$() {
     return this.#httpClient.delete(`${this.#apiUrl}`);
   }

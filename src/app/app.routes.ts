@@ -8,7 +8,11 @@ const listings = (route: ActivatedRouteSnapshot) => {
   return inject(ListingHttpClient).getListings$(Number(page), 30);
 };
 
-const initialRequests = (route: ActivatedRouteSnapshot) => {
+const favoriteListings = (route: ActivatedRouteSnapshot) => {
+  return inject(ListingHttpClient).getFavoriteListings$(1, 1000);
+};
+
+const initialRequests = () => {
   return inject(RequestHttpClient).getAll$();
 };
 
@@ -26,6 +30,7 @@ export const routes: Routes = [
       import('@pages/listings-favorite-page/listings-favorite-page').then(
         (m) => m.ListingsFavoritePage,
       ),
+    resolve: { listings: favoriteListings },
   },
   {
     path: 'requests',

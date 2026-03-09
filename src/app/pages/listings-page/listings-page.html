@@ -9,9 +9,8 @@
 
 <div class="listings-grid">
   @for (listing of listingsPaginated.items; track $index) {
-    <app-listing-block [listing]="listing" />
-  }
-  @empty {
+    <app-listing-block (favoriteClicked)="onFavoriteClicked($event)" [listing]="listing" />
+  } @empty {
     <p class="no-listings">No listings currently...</p>
   }
 </div>
