@@ -1,7 +1,7 @@
 from typing import Annotated, Sequence
 
 from fastapi import Depends
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.orm import joinedload
 
 from src.infrastructure.db.di import DbSession
@@ -46,6 +46,10 @@ class RequestRepository(BaseRepository[Request], IRequestRepository):
         await self.db.flush()
 
         return request
+
+    async def delete_all(self):
+        await self.db.execute(text("TRUNCATE TABLE requests CASCADE"))
+        await self.db.commit()
 
     async def update_fields(self, _id: int, values: dict) -> Request | None:
         obj = await self.get(_id)
