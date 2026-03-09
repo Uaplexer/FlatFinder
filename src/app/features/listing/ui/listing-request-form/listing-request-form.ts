@@ -1,16 +1,13 @@
 import { Component, computed, ElementRef, inject, output, signal } from '@angular/core';
 
-import { ListingRequestFormModel } from './listing-request-form-model';
+import { ListingRequestFormModel, ListingRequestFormPayload } from './listing-request-form-model';
 import { Field, form, max, min, required, validate } from '@angular/forms/signals';
 import { InputComponent } from '@shared/ui/input/input.component';
-import { first, Observable } from 'rxjs';
 import { ButtonComponent } from '@shared/ui/button/button.component';
-import { RequestHttpClient } from '@features/request/api/request-http-client';
-import { SelectComponent } from '@shared/ui/select/select.component';
 
 @Component({
   selector: 'form[app-listing-request-form]',
-  imports: [Field, InputComponent, ButtonComponent, SelectComponent],
+  imports: [Field, InputComponent, ButtonComponent],
   templateUrl: './listing-request-form.html',
   styleUrl: './listing-request-form.scss',
   host: {
@@ -19,13 +16,11 @@ import { SelectComponent } from '@shared/ui/select/select.component';
 })
 export class ListingRequestForm {
   readonly elementRef = inject<ElementRef<HTMLFormElement>>(ElementRef);
-  readonly #requestHttpClient = inject(RequestHttpClient);
 
-  onValidSubmit = output<Observable<object>>();
+  validSubmit = output<ListingRequestFormPayload>();
 
   listingRequestModel = signal<ListingRequestFormModel>({
     check_interval_minutes: 5,
-    sort_by: 'date_created',
     estate_types: { house: false, apartment: true },
     distribution_types: { rent: true, buy: false },
     country_code: 'de',
@@ -91,7 +86,7 @@ export class ListingRequestForm {
         distribution_types: this.distributionTypes(),
       };
 
-      this.onValidSubmit.emit(this.#requestHttpClient.requestListingsCrawl$(payload).pipe(first()));
+      this.validSubmit.emit(payload);
     }
   }
 }
