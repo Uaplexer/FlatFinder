@@ -12,6 +12,10 @@ export class RequestHttpClient {
     return this.#httpClient.get(this.#apiUrl);
   }
 
+  deleteAll$() {
+    return this.#httpClient.delete(this.#apiUrl);
+  }
+
   requestListingsCrawl$(params: any) {
     return this.#httpClient.post(`${this.#apiUrl}`, null, {
       params: {
