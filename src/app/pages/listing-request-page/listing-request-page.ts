@@ -1,12 +1,24 @@
-import { Component, computed, inject, input, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  input,
+  OnInit,
+  OnDestroy,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { ButtonComponent } from '@shared/ui/button/button.component';
-import { finalize, Observable } from 'rxjs';
+import { finalize } from 'rxjs';
 import { ToastService } from '@shared/ui/toast-container/toast-service';
 import { ListingRequestForm } from '@features/listing/ui/listing-request-form/listing-request-form';
+import { ListingRequestFormPayload } from '@features/listing/ui/listing-request-form/listing-request-form-model';
 import { RequestBlock } from '@features/request/ui/request-block/request-block';
 import { ListingRequest } from '@entities/request/request-model';
 import { WebsocketService } from '@core/api/websocket-service';
+import { RequestHttpClient } from '@features/request/api/request-http-client';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { wsUrl } from '@shared/api/api-const';
 
 @Component({
   selector: 'app-listing-request-page',
@@ -14,26 +26,26 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   templateUrl: './listing-request-page.html',
   styleUrl: './listing-request-page.scss',
   host: { class: 'container' },
+  providers: [WebsocketService],
 })
-export class ListingRequestPage {
+export class ListingRequestPage implements OnInit, OnDestroy {
   initialRequests = input.required<ListingRequest[]>();
   formComponent = viewChild.required<ListingRequestForm>(ListingRequestForm);
 
   #ws = inject(WebsocketService);
   #toastService = inject(ToastService);
+  #requestHttpClient = inject(RequestHttpClient);
 
   requests = signal<Map<number, ListingRequest>>(new Map());
   requestValues = computed(() => Array.from(this.requests().values()));
 
   constructor() {
-    this.#ws.connect('ws://localhost:8000/api/v1/requests/all');
+    this.#ws.connect(`${wsUrl}/requests/all`);
 
     this.#ws
       .listen<ListingRequest>()
       .pipe(takeUntilDestroyed())
       .subscribe((request: ListingRequest) => {
-        console.log(request);
-
         this.requests.update((prev) => {
           const next = new Map(prev);
           next.set(Number(request.id), request);
@@ -46,11 +58,18 @@ export class ListingRequestPage {
     this.requests.set(new Map(this.initialRequests().map((request) => [request.id, request])));
   }
 
-  handleFormSubmit(stream$: Observable<object>): void {
-    stream$.pipe(finalize(() => this.#closePopover())).subscribe({
-      next: () => this.#toastService.show('Crawling successfully started', 'success'),
-      error: () => this.#toastService.show('Failed to start crawling', 'error'),
-    });
+  ngOnDestroy() {
+    this.#ws.disconnect();
+  }
+
+  handleFormSubmit(payload: ListingRequestFormPayload): void {
+    this.#requestHttpClient
+      .requestListingsCrawl$(payload)
+      .pipe(finalize(() => this.#closePopover()))
+      .subscribe({
+        next: () => this.#toastService.show('Crawling successfully started', 'success'),
+        error: () => this.#toastService.show('Failed to start crawling', 'error'),
+      });
   }
 
   #closePopover(): void {

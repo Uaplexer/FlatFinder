@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, retry } from 'rxjs';
 import { webSocket, WebSocketSubject } from 'rxjs/webSocket';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class WebsocketService {
   #socket?: WebSocketSubject<any>;
 
@@ -16,7 +16,7 @@ export class WebsocketService {
     if (!this.#socket) {
       throw new Error('Socket not connected');
     }
-    return this.#socket.asObservable();
+    return this.#socket.asObservable().pipe(retry({ delay: 3000 }));
   }
 
   send(data: any): void {
