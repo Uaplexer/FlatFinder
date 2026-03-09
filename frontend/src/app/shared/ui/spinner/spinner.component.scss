@@ -1,0 +1,14 @@
+@use 'animations' as *;
+
+:host {
+  display: block;
+  animation: spin 1s linear infinite;
+}
+
+.spinner {
+  display: block;
+  border: 2px solid white;
+  border-top: 2px solid var(--primary);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+}

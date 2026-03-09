@@ -1,0 +1,52 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+}
+
+.listing-admin {
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__remove-button {
+    white-space: nowrap;
+  }
+}
+
+.confirm-dialog {
+  max-width: 600px;
+  padding: 16px;
+
+  border: 1px solid var(--border-primary);
+  border-radius: 8px;
+  background-color: var(--bg-secondary);
+
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  &::backdrop {
+    backdrop-filter: blur(3px);
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    text-align: center;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-md;
+    margin-top: $spacing-md;
+  }
+
+  &__button {
+    flex: 1;
+
+    &--danger {
+      /* модификатор для логики */
+    }
+  }
+}

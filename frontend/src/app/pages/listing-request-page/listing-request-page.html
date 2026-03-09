@@ -1,0 +1,25 @@
+<div class="listing-request__actions">
+  <button
+    app-button
+    variant="primary"
+    size="sm"
+    align="center"
+    popovertarget="listing-request-form"
+  >
+    New request
+  </button>
+</div>
+<div class="listing-request__requests">
+  @for (request of this.requestValues(); track request.id) {
+    <app-request-block [request]="request" />
+  } @empty {
+    <p class="listing-request__empty">No requests currently...</p>
+  }
+</div>
+
+<form
+  app-listing-request-form
+  popover
+  id="listing-request-form"
+  (validSubmit)="handleFormSubmit($event)"
+></form>

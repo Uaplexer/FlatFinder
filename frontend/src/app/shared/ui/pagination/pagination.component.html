@@ -1,0 +1,27 @@
+@let current = currentPage();
+@let total = totalPages();
+@let off = offset();
+@let pageList = pages();
+
+@if (current > off + 1) {
+  <button class="nav-button" (click)="onPageChange(1)" title="First page">
+    <span class="nav-icon">←</span>
+  </button>
+}
+
+@for (page of pageList; track page.id) {
+  <button
+    class="page-button"
+    (click)="onPageChange(page.value)"
+    [class.selected]="page.value === current"
+    [attr.aria-current]="page.value === current ? 'page' : null"
+  >
+    {{ page.value }}
+  </button>
+}
+
+@if (current < total - off) {
+  <button class="nav-button" (click)="onPageChange(total)" title="Last page">
+    <span class="nav-icon">→</span>
+  </button>
+}

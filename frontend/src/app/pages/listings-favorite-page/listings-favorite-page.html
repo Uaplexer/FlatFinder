@@ -1,0 +1,5 @@
+<div class="listings-grid">
+  @for (listing of listings(); track listing.id) {
+    <app-listing-block [listing]="listing" />
+  }
+</div>

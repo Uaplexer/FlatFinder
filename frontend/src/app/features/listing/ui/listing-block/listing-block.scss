@@ -1,0 +1,152 @@
+@use 'variables' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: $radius-md;
+  // border: 1px solid var(--border-primary);
+  background: var(--bg-secondary);
+  overflow: hidden;
+  box-shadow: inset 0px 0px 5px 3px rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.listing-card {
+  &__media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--bg-secondary);
+  }
+
+  &__portal {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: $spacing-md;
+    gap: $spacing-xs;
+  }
+
+  &__header {
+    margin-bottom: $spacing-xs;
+  }
+
+  &__title {
+    margin: 0;
+
+    a {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      font-size: $font-size-lg;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-primary);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--primary);
+      }
+    }
+  }
+
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    font-size: $font-size-sm;
+    color: var(--text-secondary);
+  }
+
+  &__info-divider {
+    color: var(--border-primary);
+  }
+
+  &__footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: $spacing-sm;
+  }
+
+  &__price {
+    margin: 0;
+    font-size: $font-size-xl;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  &__date {
+    font-size: $font-size-sm;
+    color: var(--text-secondary);
+  }
+
+  &__favorite {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(4px);
+    color: var(--text-primary, #333);
+
+    cursor: pointer;
+    transition:
+      transform 0.2s ease,
+      background 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 1);
+      color: #ff3b30;
+      transform: scale(1.05);
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+      transition: fill 0.2s ease;
+    }
+
+    &.active {
+      color: #ff3b30;
+      svg {
+        fill: #ff3b30;
+      }
+    }
+  }
+}

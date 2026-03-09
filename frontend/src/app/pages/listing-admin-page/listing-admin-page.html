@@ -1,0 +1,47 @@
+<section class="listing-admin">
+  <div class="listing-admin__actions">
+    <button
+      app-button
+      variant="danger"
+      popovertarget="confirm-listings-removal"
+      class="listing-admin__remove-button"
+    >
+      Remove all listings
+    </button>
+  </div>
+</section>
+
+<div
+  id="confirm-listings-removal"
+  popover
+  class="confirm-dialog"
+  aria-labelledby="confirm-dialog-title"
+>
+  <p id="confirm-dialog-title" class="confirm-dialog__title">
+    Are you sure you want to remove all listings from the database?
+  </p>
+
+  <div class="confirm-dialog__actions">
+    <button
+      (click)="removeAllListings()"
+      app-button
+      variant="danger"
+      size="sm"
+      align="center"
+      popovertarget="confirm-listings-removal"
+      class="confirm-dialog__button confirm-dialog__button--danger"
+    >
+      Yes
+    </button>
+
+    <button
+      app-button
+      size="sm"
+      align="center"
+      popovertarget="confirm-listings-removal"
+      class="confirm-dialog__button"
+    >
+      No
+    </button>
+  </div>
+</div>

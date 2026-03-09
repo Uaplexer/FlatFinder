@@ -1,0 +1,101 @@
+@use 'variables' as *
+
+:host
+  display: flex
+  flex-direction: row
+  align-items: center
+  gap: 4px
+
+button
+  display: flex
+  align-items: center
+  justify-content: center
+  min-width: 36px
+  height: 40px
+  padding: 8px 12px
+  background: var(--bg-secondary)
+  color: var(--text-primary)
+  border: 1px solid var(--border-primary)
+  border-radius: 6px
+  font-size: 13px
+  font-weight: 500
+  cursor: pointer
+  transition: all 0.2s ease
+  user-select: none
+
+button:hover
+  background: var(--bg-tertiary)
+  border-color: var(--border-secondary)
+  transform: translateY(-1px)
+
+button:active
+  transform: translateY(0)
+  box-shadow: $shadow-sm
+
+button:focus-visible
+  outline: 2px solid var(--primary)
+  outline-offset: 2px
+
+.page-button
+  min-width: 40px
+  font-weight: 600
+  letter-spacing: 0.5px
+
+.page-button
+  &.selected
+    background: var(--primary-7)
+    border-color: var(--primary-7)
+    color: white
+    font-weight: 700
+    box-shadow: $shadow-sm
+    &:hover
+      transform: translateY(0)
+
+.nav-button
+  min-width: 40px
+  color: white
+  background: var(--primary-7)
+  border-color: var(--primary-7)
+
+.nav-button:hover
+  color: white
+  background: var(--primary-8)
+  border-color: var(--primary-8)
+
+.nav-icon
+  font-size: 16px
+  font-weight: bold
+  line-height: 1
+  display: flex
+  align-items: center
+  justify-content: center
+
+button:disabled
+  opacity: 0.4
+  cursor: not-allowed
+  pointer-events: none
+
+@media (max-width: 768px)
+  button
+    min-width: 32px
+    height: 32px
+    padding: 6px 8px
+    font-size: 12px
+
+  .page-button
+    min-width: 36px
+
+  .nav-button
+    min-width: 36px
+
+.page-button.selected
+  animation: pageChange 0.2s ease-out
+
+@keyframes pageChange
+  0%
+    transform: scale(0.95)
+    opacity: 0.7
+
+  100%
+    transform: scale(1)
+    opacity: 1

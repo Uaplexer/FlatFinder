@@ -1,0 +1,32 @@
+@use 'sass:math'
+@use 'grid/variables/breakpoints/offsets' as *
+@use 'grid/variables/breakpoints/columns' as *
+
+=size($n)
+	$val: math.div(100%, $columns_df) * $n
+	width: calc(#{$val} - #{$offset})
+
+=size-xl($n)
+	$val: math.div(100%, $columns_df) * $n
+	+xl()
+		width: calc(#{$val} - #{$offset_xl})
+
+=size-lg($n)
+	$val: math.div(100%, $columns_lg) * $n
+	+lg()
+		width: calc(#{$val} - #{$offset_lg})
+
+=size-md($n)
+	$val: math.div(100%, $columns_md) * $n
+	+md()
+		width: calc(#{$val} - #{$offset_md})
+
+=size-sm($n)
+	$val: math.div(100%, $columns_sm) * $n
+	+sm()
+		width: calc(#{$val} - #{$offset_sm})
+
+=size-xs($n)
+	$val: math.div(100%, $columns_xs) * $n
+	+xs()
+		width: calc(#{$val} - #{$offset_xs})
