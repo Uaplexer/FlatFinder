@@ -37,6 +37,10 @@ async def create_request(
     return request_obj
 
 
+@router.delete('')
+async def delete_all_requests(request_service: RequestServ):
+    await request_service.delete_all()
+
 @router.websocket("/all")
 async def websocket_all_requests(
         websocket: WebSocket,
