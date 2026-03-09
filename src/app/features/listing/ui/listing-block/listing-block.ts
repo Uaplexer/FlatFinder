@@ -1,5 +1,5 @@
 import { CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, input, linkedSignal, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, linkedSignal, output } from '@angular/core';
 import { Listing } from '@entities/listing/listing-model';
 import { CarouselItemComponentDirective } from '@shared/ui/carousel/carousel-item.directive';
 import { CarouselComponent } from '@shared/ui/carousel/carousel.component';
@@ -9,6 +9,7 @@ import { CarouselComponent } from '@shared/ui/carousel/carousel.component';
   imports: [CurrencyPipe, DatePipe, CarouselComponent, CarouselItemComponentDirective],
   templateUrl: './listing-block.html',
   styleUrl: './listing-block.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[attr.data-id]': 'listing().id' },
 })
 export class ListingBlock {
