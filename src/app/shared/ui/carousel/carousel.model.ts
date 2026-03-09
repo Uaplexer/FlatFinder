@@ -6,9 +6,7 @@ export interface Breakpoints {
   xl: number;
 }
 
-export interface BreakpointGrid extends Breakpoints {}
-
 export interface CarouselConfig {
-  grid: BreakpointGrid;
+  grid: Breakpoints;
   gridBreakpoints: Breakpoints;
 }

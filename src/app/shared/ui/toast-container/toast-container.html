@@ -3,6 +3,7 @@
     role="alert"
     [class]="'toast ' + toast.type"
     (click)="toastService.dismiss(toast.id)"
+    (keypress)="toastService.dismiss(toast.id)"
     animate.enter="toast-enter"
     animate.leave="toast-leave"
   >

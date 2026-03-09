@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { ListingHttpClient } from '@features/listing/api/listing-http-client';
+import { RequestHttpClient } from '@features/request/api/request-http-client';
 import { ButtonComponent } from '@shared/ui/button/button.component';
 import { ToastService } from '@shared/ui/toast-container/toast-service';
 import { first } from 'rxjs';
@@ -13,6 +14,7 @@ import { first } from 'rxjs';
 })
 export class ListingAdminPage {
   #listingHtppClient = inject(ListingHttpClient);
+  #requestHttpClient = inject(RequestHttpClient);
   #toastService = inject(ToastService);
 
   removeAllListings() {
@@ -21,6 +23,15 @@ export class ListingAdminPage {
       .pipe(first())
       .subscribe({
         complete: () => this.#toastService.show('All listings successfully removed', 'success'),
+      });
+  }
+
+  removeAllRequests() {
+    this.#requestHttpClient
+      .deleteAll$()
+      .pipe(first())
+      .subscribe({
+        complete: () => this.#toastService.show('All requests successfully removed', 'success'),
       });
   }
 }

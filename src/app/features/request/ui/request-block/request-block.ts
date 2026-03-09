@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, OnInit } from '@angular/core';
 import { ListingRequest } from '@entities/request/request-model';
 
 import { provideIcons, NgIcon } from '@ng-icons/core';
@@ -20,7 +20,7 @@ import { TimerComponent } from '@shared/ui/timer/timer';
   templateUrl: './request-block.html',
   styleUrl: './request-block.scss',
 })
-export class RequestBlock {
+export class RequestBlock implements OnInit {
   request = input.required<ListingRequest>();
 
   ngOnInit() {
